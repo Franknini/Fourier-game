@@ -897,9 +897,9 @@ $('#gq').oninput=galList;$('#gq').onkeydown=e=>{if(e.key=='Escape')$('#gpop').hi
 $('#glist').onclick=e=>{const d=e.target.closest('div[data-i]');if(!d)return;const o=GE[+d.dataset.i];if(o){galLoad(o);$('#gpop').hidden=true}};
 document.addEventListener('click',e=>{if(!$('#gdd').contains(e.target))$('#gpop').hidden=true});
 $('#oov').onclick=()=>{if(RVE){rveSave();return}if(SRC==null)return;const line=out(),o=JSON.parse(line),m=!o.n?'請先填名稱':!o.c?'請先填類別':$('#ml').value===''?'請先選星數':chk(o);if(m){$('#dst').textContent='⚠ '+m;return}
- const L=(F.s.val||'').replace(/\r/g,'').split('\n');let hit=-1;L.forEach((x,i)=>{if(hit>=0)return;try{const q=JSON.parse(x.trim().replace(/,$/,''));if(q&&q.n===SRC)hit=i}catch(e){}});
+ const L=(F.s.val||'').replace(/\r/g,'').split('\n');let hit=-1,oldLid='';L.forEach((x,i)=>{if(hit>=0)return;try{const q=JSON.parse(x.trim().replace(/,$/,''));if(q&&q.n===SRC){hit=i;oldLid=q.lid||''}}catch(e){}});
  if(hit<0){$('#dst').textContent='⚠ 圖庫分頁裡找不到「'+SRC+'」（可能已改名或刪除），可改用「加入分頁」';return}
- const comma=/,\s*$/.test(L[hit].trim());L[hit]=L[hit].match(/^\s*/)[0]+line+(comma?',':'');F.s.val=L.join('\n');SRC=o.n;$('#dst').textContent='✓ 已覆蓋圖庫中的「'+o.n+'」，請切到「圖庫」分頁複製全部';fillCats();etoast('已覆蓋原圖：「'+o.n+'」')};function setMS(a,p){MS=a.slice();MS.p=p;MS.n=shapes.length;selI=p;selP=-1}
+ const comma=/,\s*$/.test(L[hit].trim());L[hit]=L[hit].match(/^\s*/)[0]+(oldLid?JSON.stringify(Object.assign({},o,{lid:oldLid})):line)+(comma?',':'');F.s.val=L.join('\n');SRC=o.n;$('#dst').textContent='✓ 已覆蓋圖庫中的「'+o.n+'」，請切到「圖庫」分頁複製全部';fillCats();etoast('已覆蓋原圖：「'+o.n+'」')};function setMS(a,p){MS=a.slice();MS.p=p;MS.n=shapes.length;selI=p;selP=-1}
 function SEL(){return MS.length>1&&MS.p===selI&&MS.n===shapes.length?MS:(selI>=0&&shapes[selI]?[selI]:[])}
 const SS=()=>SEL().map(i=>shapes[i]),TN={line:'直線',poly:'折線',curve:'曲線',arc:'弧線',circle:'圓',ell:'橢圓'};
 function reNB(){if(drag&&drag.k=='sc'){$('#dst').textContent='輸入倍率：'+NB+'（放開滑鼠確認）';scApply(+NB||1,drag.alt);return}$('#dst').textContent='輸入長度：'+NB+'（Enter 確認）';if(!MP)return;if(drag&&drag.k=='shape'&&(tool=='line'||tool=='circle'))draft.p=[drag.a,snapPt(MP,drag.a)];else if(draft&&draft.p&&draft.p.length&&['poly','curve','arc'].includes(draft.t))draft.cursor=snapPt(MP,draft.p[draft.p.length-1]);draw()}
